@@ -15,4 +15,21 @@ int main(){
     cout << "Size of a: " << sizeof(a) << endl;
     cout << "Size of b: " << sizeof(b)<< endl;
     cout << "Size of c: " << sizeof(c)<<endl;
+
+    int *ptr = &a;
+    cout << "Address of a: " << &a << endl;
+    cout << "Value of pointer: " << ptr << endl;
+    cout << "Value which the pointer points to: " << *ptr<< endl;
+    cout << "Address of the pointer: " << &ptr<< endl;
+
+    *ptr = 50;
+    cout << "Value of a after change: "<<*ptr<<endl;
+    
+    ptr = &b;
+    cout << "Value pointer points to: " << *ptr << endl;
+    cout << "Value stored in pointer: " << ptr << endl;
+    cout << "Address of b: " << &b << endl;
+
+    *ptr = 100;
+    cout << "Value after the change in pointer: " << *ptr << endl;
 }
