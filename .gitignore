@@ -1,0 +1,13 @@
+# Compiled executables
+addresses
+*.out
+
+# macOS debug symbol folders
+*.dSYM/
+
+# Object files
+*.o
+*.obj
+
+# VS Code configuration (optional - ignore if you don't want to commit IDE settings)
+# .vscode/
