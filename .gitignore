@@ -1,13 +1,15 @@
-# Compiled executables
-addresses
-*.out
+# Build directories
+build/
 
-# macOS debug symbol folders
-*.dSYM/
+# Compiled C/C++ executables
+experiments/addresses
+experiments/pointer_arithmetic
+*.out
 
 # Object files
 *.o
 *.obj
 
-# VS Code configuration (optional - ignore if you don't want to commit IDE settings)
-# .vscode/
+# macOS files
+*.dSYM/
+.DS_Store
