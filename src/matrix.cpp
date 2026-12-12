@@ -12,4 +12,5 @@ Matrix :: Matrix(int r, int c) : row(r), col(c), data(nullptr){
 
 Matrix :: ~Matrix(){
     delete[] data;
+    data = nullptr;
 }
