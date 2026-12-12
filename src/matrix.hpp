@@ -7,12 +7,8 @@ class Matrix{
     int* data;
 
     public:
-    Matrix(int r, int c) : row(r), col(c), data(nullptr){
-        data = new int[r * c]{};
-    }
-    ~Matrix(){
-        delete[] data;
-    }
+    Matrix(int r, int c);
+    ~Matrix();
 };
 
 #endif
