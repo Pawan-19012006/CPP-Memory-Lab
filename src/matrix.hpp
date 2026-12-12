@@ -9,6 +9,7 @@ class Matrix{
     public:
     Matrix(int r, int c);
     ~Matrix();
+    int get(int r, int c) const;
 };
 
 #endif

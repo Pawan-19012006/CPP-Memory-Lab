@@ -14,3 +14,10 @@ Matrix :: ~Matrix(){
     delete[] data;
     data = nullptr;
 }
+
+int Matrix :: get(int r, int c) const{
+    if(r>row-1 || r<0 || c<0 || c>col-1){
+        throw invalid_argument("Matrix index out of range");
+    }
+    return data[(r*col) + c];
+}
