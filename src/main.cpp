@@ -1,0 +1,27 @@
+#include <iostream>
+#include "matrix.hpp"
+#include <stdexcept>
+
+using namespace std;
+
+int main(){
+    Matrix m(2,3);
+    m.set(0, 0, 10);
+    m.set(0, 1, 20);
+    m.set(0, 2, 30);
+
+    m.set(1, 0, 40);
+    m.set(1, 1, 50);
+    m.set(1, 2, 60);
+
+    m.display();
+
+    cout << "Element at (1, 2): " << m.get(1, 2) << '\n';
+    try{
+        cout << m.get(5, 2) << '\n';
+    }
+    catch(const out_of_range& e){
+        cout << "Error: " << e.what() << '\n';
+    }
+    return 0;
+}

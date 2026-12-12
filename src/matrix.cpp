@@ -18,14 +18,14 @@ Matrix :: ~Matrix(){
 
 int Matrix :: get(int r, int c) const{ // it is a method so return type required
     if(r>row-1 || r<0 || c<0 || c>col-1){
-        throw invalid_argument("Matrix index out of range");
+        throw out_of_range("Matrix index out of range");;
     }
     return data[(r*col) + c];
 }
 
 void Matrix :: set(int r, int c, int val){
     if(r>row-1 || r<0 || c<0 || c>col-1){
-        throw invalid_argument("Matrix index out of range");
+        throw out_of_range("Matrix index out of range");;
     }
     data[(r*col)+c] = val;
 }
