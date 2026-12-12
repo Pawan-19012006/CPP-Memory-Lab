@@ -9,6 +9,8 @@ class Matrix{
     public:
     Matrix(int r, int c);
     ~Matrix();
+    Matrix(const Matrix& other);
+
     int get(int r, int c) const;
     void set(int r, int c, int val);
     void display() const;
