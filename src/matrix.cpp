@@ -1,5 +1,6 @@
 #include "matrix.hpp"
 #include <stdexcept>
+#include <iostream>
 
 using namespace std;
 
@@ -27,4 +28,13 @@ void Matrix :: set(int r, int c, int val){
         throw invalid_argument("Matrix index out of range");
     }
     data[(r*col)+c] = val;
+}
+
+void Matrix :: display() const{
+    for(int r = 0; r<row; r++){
+        for(int c = 0; c<col; c++){
+            cout << data[(r*col)+c] << " ";
+        }
+        cout << '\n';
+    }
 }

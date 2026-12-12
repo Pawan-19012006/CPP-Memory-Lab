@@ -11,6 +11,7 @@ class Matrix{
     ~Matrix();
     int get(int r, int c) const;
     void set(int r, int c, int val);
+    void display() const;
 };
 
 #endif
