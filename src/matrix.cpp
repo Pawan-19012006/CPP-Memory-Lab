@@ -24,17 +24,18 @@ Matrix :: Matrix(const Matrix& other) : row(other.row), col(other.col), data(nul
     }
 }
 
-Matrix& Matrix:: operator=(const Matrix& other){
-    if(this == &other){
-        return *this;
+Matrix& Matrix:: operator=(const Matrix& other){ // other refers to the matrix object from which we are going to copy the values from
+    if(this == &other){ // this refers to the new matrix object into which we gonna copy the existing matrix
+        return *this; // ex: a = a, here it is self assigned
+    } // self assignment check
+    int* newdata = new int[other.row * other.col];//creating a new pointer to point to a new seperate memory allocation
+    for(int i = 0; i<other.row * other.col ; i++){
+        newdata[i] = other.data[i];
     }
     delete[] data;
     row = other.row;
     col = other.col;
-    data = new int[row * col];
-    for(int i = 0; i<row*col ; i++){
-        data[i] = other.data[i];
-    }
+    data = newdata;
     return *this;
 }
 

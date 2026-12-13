@@ -57,4 +57,9 @@ int main(){
 
     cout << "Assigned Matrix:\n";
     b.display();
+
+    // a = a;
+
+    // cout << "After self-assignment:\n";
+    // a.display();
 }
