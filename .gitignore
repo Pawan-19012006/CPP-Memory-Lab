@@ -5,6 +5,8 @@ build/
 experiments/addresses
 experiments/pointer_arithmetic
 *.out
+matrix_test
+asan_test
 
 # Object files
 *.o
@@ -13,3 +15,7 @@ experiments/pointer_arithmetic
 # macOS files
 *.dSYM/
 .DS_Store
+
+# Editor and temporary files
+*.swp
+*.tmp
