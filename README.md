@@ -2,31 +2,121 @@
 
 A compact, hands-on C++ project focused on understanding how memory is represented, accessed, allocated, and managed in a program.
 
-The project uses small experiments and a simple dynamically allocated matrix to turn C++ memory concepts into practical engineering experience.
+The project uses small experiments and a dynamically allocated matrix implementation to turn C++ memory concepts into practical engineering experience.
 
 ## What this project explores
 
 - Memory addresses, pointers, references, and indirection
 - Arrays, pointer arithmetic, and contiguous memory
-- Automatic storage duration and dynamic memory allocation
-- `new`, `delete`, `new[]`, and `delete[]`
+- Stack and heap memory
+- Dynamic memory allocation using `new`, `delete`, `new[]`, and `delete[]`
 - Memory ownership, leaks, and dangling pointers
 - Two-dimensional data represented in a contiguous row-major layout
-- Basic matrix operations and memory access patterns
-- Constructors, destructors, and introductory RAII
-- Manual memory management compared with `std::vector`
+- Constructors, destructors, and resource management
+- Shallow copying vs. deep copying
+- Copy constructors and copy assignment operators
+- Self-assignment and assignment chaining
+- Bounds checking and exception handling
 
-## The central implementation
+## Project structure
 
-The main engineering exercise is a dynamic matrix backed by one contiguous allocation.
+```text
+CPP-Memory-Lab/
+├── experiments/
+│   ├── addresses.cpp
+│   ├── dynamic_array.cpp
+│   ├── pointer_arithmetic.cpp
+│   └── stack_heap.cpp
+├── src/
+│   ├── main.cpp
+│   ├── matrix.cpp
+│   └── matrix.hpp
+├── Makefile
+├── .gitignore
+└── README.md
+```
 
-For a matrix with `rows` rows and `cols` columns, an element at `(row, col)` can be located using:
+## The central implementation: Dynamic Matrix
+
+The main engineering exercise is a dynamic matrix backed by one contiguous memory allocation.
+
+For a matrix with `rows` rows and `cols` columns, an element at `(row, col)` is accessed using:
 
 ```cpp
 index = row * cols + col;
 ```
 
-Building this gives practical experience with allocation, indexing, data layout, resource ownership, and cleanup. The matrix is intentionally small and focused: the aim is to understand the memory decisions behind the implementation, not to build a general-purpose linear algebra library.
+The implementation covers:
+
+- Dynamic memory allocation and initialization
+- Constructors and destructors
+- Bounds checking with exceptions
+- Deep copying through a custom copy constructor
+- Copy assignment between existing objects
+- Self-assignment handling
+- Assignment chaining
+
+The copy constructor and copy assignment operator ensure that separate Matrix objects own independent memory allocations rather than sharing the same raw pointer.
+
+The matrix is intentionally small and focused. The goal is to understand the memory decisions behind the implementation, not to build a general-purpose linear algebra library.
+
+## Building and running
+
+Requires a C++17-compatible compiler such as `clang++` or `g++`, and GNU Make.
+
+Build the project:
+
+```bash
+make
+```
+
+Run the test suite:
+
+```bash
+./matrix_test
+```
+
+Clean the generated executable:
+
+```bash
+make clean
+```
+
+The Makefile handles compilation using C++17 and warning flags.
+
+## Running individual experiments
+
+Experiments can be compiled independently from the repository root.
+
+For example:
+
+```bash
+mkdir -p build
+
+clang++ -std=c++17 -Wall -Wextra -Wpedantic -g \\
+    experiments/addresses.cpp -o build/addresses
+
+./build/addresses
+```
+
+Replace `addresses.cpp` with another experiment to run it independently.
+
+Generated executables and build artifacts are excluded from version control through `.gitignore`.
+
+## Testing
+
+The Matrix implementation includes tests covering:
+
+1. Constructor and zero initialization
+2. Set and get operations
+3. Copy constructor and deep-copy independence
+4. Copy assignment and deep-copy independence
+5. Self-assignment
+6. Assignment chaining
+7. Bounds checking
+8. Invalid matrix dimensions
+
+The test suite uses assertions and exception handling to verify expected behavior.
 
 ## How this contributes to my systems engineering journey
 
@@ -37,21 +127,6 @@ Understanding pointers, memory layout, contiguous storage, allocation, and resou
 The matrix implementation provides a concrete example of these concepts working together. Its contiguous row-major storage also gives an initial mental model for thinking about data layout and memory access in computational workloads.
 
 This project is not a CUDA project and does not attempt GPU programming. It builds the C++ memory fundamentals that I want to carry forward into learning CUDA next.
-
-## Build and run
-
-Requires a C++17 compiler such as `g++` or `clang++`.
-
-From the repository root:
-
-```bash
-mkdir -p build
-g++ -std=c++17 -Wall -Wextra -Wpedantic -g \
-    experiments/addresses.cpp -o build/addresses
-./build/addresses
-```
-
-The `build/` directory is intended for generated executables and should be excluded from version control.
 
 ## Project philosophy
 
@@ -66,4 +141,4 @@ The `build/` directory is intended for generated executables and should be exclu
 
 **Language:** C++17  
 **Focus:** Memory fundamentals · Systems programming · Data layout · Resource management  
-**Status:** In progress
+**Status:** Completed
