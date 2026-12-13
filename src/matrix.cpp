@@ -24,6 +24,20 @@ Matrix :: Matrix(const Matrix& other) : row(other.row), col(other.col), data(nul
     }
 }
 
+Matrix& Matrix:: operator=(const Matrix& other){
+    if(this == &other){
+        return *this;
+    }
+    delete[] data;
+    row = other.row;
+    col = other.col;
+    data = new int[row * col];
+    for(int i = 0; i<row*col ; i++){
+        data[i] = other.data[i];
+    }
+    return *this;
+}
+
 int Matrix :: get(int r, int c) const{ // it is a method so return type required
     if(r>row-1 || r<0 || c<0 || c>col-1){
         throw out_of_range("Matrix index out of range");;

@@ -24,21 +24,37 @@ int main(){
     //     cout << "Error: " << e.what() << '\n';
     // }
 
+    // Matrix a(2, 3);
+
+    // a.set(0, 0, 10);
+    // a.set(0, 1, 20);
+    // a.set(0, 2, 30);
+
+    // Matrix b = a;  // Copy constructor gets called
+
+    // b.set(0, 0, 999);
+
+    // cout << "Original Matrix:\n";
+    // a.display();
+
+    // cout << "Copied Matrix:\n";
+    // b.display();
+
+    // return 0;
+
     Matrix a(2, 3);
+    Matrix b(3, 3);
 
     a.set(0, 0, 10);
     a.set(0, 1, 20);
-    a.set(0, 2, 30);
 
-    Matrix b = a;  // Copy constructor gets called
+    b = a;
 
     b.set(0, 0, 999);
 
     cout << "Original Matrix:\n";
     a.display();
 
-    cout << "Copied Matrix:\n";
+    cout << "Assigned Matrix:\n";
     b.display();
-    
-    return 0;
 }
