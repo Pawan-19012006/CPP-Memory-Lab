@@ -2,6 +2,7 @@
 #define MATRIX_HPP
 
 class Matrix{
+    private:
     int row;
     int col;
     int* data;
